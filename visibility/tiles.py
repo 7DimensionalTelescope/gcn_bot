@@ -251,9 +251,9 @@ class TileManager:
     def tile_of(self, ra: float, dec: float) -> Optional[str]:
         """ID of the tile containing the position (``None`` outside coverage).
 
-        7DT IDs are the 7DT scheduler's own (``T00500``…); RASA36 IDs are ours
-        (``R00501``…), not its scheduler's TOS names, so compare them only with
-        each other.
+        IDs are each scheduler's own: 7DT ``T00500``…, RASA36 the TOS
+        ``Target Name`` (``T02128``…). The two grids share the name format, so
+        never compare IDs across telescopes.
         """
         if not self.available:
             return None
